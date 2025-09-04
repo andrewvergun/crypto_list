@@ -1,5 +1,6 @@
 import 'package:crypto_list/features/home_page/data/models/coin_model.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class CoincapApi {
   final String baseUrl = 'https://api.coincap.io/v3';
@@ -15,7 +16,7 @@ class CoincapApi {
         },
         options: Options(
           headers: {
-            'Authorization': 'Bearer fee845f8302b2ce98006e4d8c588f9ae7e1f3ab894e64507b17bfd9e22612541',
+            'Authorization': 'Bearer ${dotenv.env['COINCAP_API_KEY']}',
           },
         ),
       );
